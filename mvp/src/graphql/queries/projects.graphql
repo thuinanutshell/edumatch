@@ -1,0 +1,13 @@
+query Projects {
+  projects {
+    id
+    title
+    description
+    requirement
+    createdAt
+    educator {
+      id
+      fullName
+    }
+  }
+}

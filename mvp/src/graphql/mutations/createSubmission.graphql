@@ -1,0 +1,18 @@
+mutation CreateSubmission(
+  $studentId: ID!
+  $projectId: ID!
+  $content: String
+  $fileUrl: String
+) {
+  createSubmission(
+    studentId: $studentId
+    projectId: $projectId
+    content: $content
+    fileUrl: $fileUrl
+  ) {
+    id
+    content
+    fileUrl
+    createdAt
+  }
+}

@@ -1,0 +1,17 @@
+query Submissions($projectId: ID, $studentId: ID) {
+  submissions(projectId: $projectId, studentId: $studentId) {
+    id
+    content
+    fileUrl
+    createdAt
+    student {
+      id
+      fullName
+    }
+    feedback {
+      id
+      content
+      createdAt
+    }
+  }
+}

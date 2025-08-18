@@ -1,0 +1,79 @@
+type Availability {
+  date: DateTime!
+  educator: User!
+  endTime: DateTime!
+  id: ID!
+  startTime: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+type Feedback {
+  content: String!
+  educator: User!
+  id: ID!
+  submission: Submission!
+}
+
+type Mutation {
+  createProject(description: String, educatorId: ID!, requirement: String!, title: String!): Project!
+  createSessionRequest(educatorId: ID!, studentId: ID!): SessionRequest!
+}
+
+type Project {
+  description: String
+  educator: User!
+  id: ID!
+  requirement: String!
+  submissions: [Submission!]!
+  title: String!
+}
+
+type Query {
+  projects: [Project!]!
+  sessionRequests: [SessionRequest!]!
+  users: [User!]!
+}
+
+enum Role {
+  EDUCATOR
+  STUDENT
+}
+
+type SessionRequest {
+  educator: User!
+  id: ID!
+  status: SessionStatus!
+  student: User!
+}
+
+enum SessionStatus {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+type Submission {
+  content: String
+  feedback: Feedback
+  fileUrl: String
+  id: ID!
+  project: Project!
+  student: User!
+}
+
+type User {
+  availability: [Availability!]!
+  expertise: String
+  feedbacks: [Feedback!]!
+  fullName: String!
+  id: ID!
+  projects: [Project!]!
+  role: Role!
+  sessionRequestsRecv: [SessionRequest!]!
+  sessionRequestsSent: [SessionRequest!]!
+  submissions: [Submission!]!
+}

@@ -1,0 +1,19 @@
+mutation CreateProject(
+  $educatorId: ID!
+  $title: String!
+  $description: String
+  $requirement: String!
+) {
+  createProject(
+    educatorId: $educatorId
+    title: $title
+    description: $description
+    requirement: $requirement
+  ) {
+    id
+    title
+    description
+    requirement
+    createdAt
+  }
+}

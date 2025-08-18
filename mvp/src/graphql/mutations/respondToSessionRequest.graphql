@@ -1,0 +1,11 @@
+mutation RespondToSessionRequest($requestId: ID!, $status: SessionStatus!) {
+  respondToSessionRequest(requestId: $requestId, status: $status) {
+    id
+    status
+    createdAt
+    student {
+      id
+      fullName
+    }
+  }
+}

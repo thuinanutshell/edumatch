@@ -1,0 +1,15 @@
+query SessionRequests($studentId: ID, $educatorId: ID) {
+  sessionRequests(studentId: $studentId, educatorId: $educatorId) {
+    id
+    status
+    createdAt
+    student {
+      id
+      fullName
+    }
+    educator {
+      id
+      fullName
+    }
+  }
+}

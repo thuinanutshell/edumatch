@@ -1,0 +1,7 @@
+mutation CreateSessionRequest($studentId: ID!, $educatorId: ID!) {
+  createSessionRequest(studentId: $studentId, educatorId: $educatorId) {
+    id
+    status
+    createdAt
+  }
+}

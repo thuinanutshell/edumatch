@@ -1,0 +1,13 @@
+query Educators {
+  educators {
+    id
+    fullName
+    expertise
+    availability {
+      id
+      date
+      startTime
+      endTime
+    }
+  }
+}
