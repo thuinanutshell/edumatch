@@ -3,15 +3,25 @@ import Link from "next/link"
 
 export default function HomePage() {
   return (
-    <main className="flex flex-col items-center justify-center h-screen space-y-6">
-      <h1 className="text-3xl font-bold">Welcome to EduMatch MVP</h1>
-      <div className="space-x-4">
-        <Link href="/educators">
-          <button className="px-6 py-3 rounded-xl bg-blue-600 text-white">Educator</button>
-        </Link>
-        <Link href="/students">
-          <button className="px-6 py-3 rounded-xl bg-green-600 text-white">Student</button>
-        </Link>
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center p-4">
+      <div className="text-center space-y-8 max-w-md">
+        <div className="space-y-4">
+          <h1 className="text-4xl font-bold text-900">EduMatch</h1>
+          <p className="text-gray-600">Connect students with educators</p>
+        </div>
+        
+        <div className="space-y-3">
+          <Link href="/educators" className="block">
+            <button className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">
+              I am an Educator
+            </button>
+          </Link>
+          <Link href="/students" className="block">
+            <button className="w-full py-4 px-6 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors">
+              I am a Student
+            </button>
+          </Link>
+        </div>
       </div>
     </main>
   )
